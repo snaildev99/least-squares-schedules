@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\title{Least-squares schedules on four, five and six machines:\\ exact makespan ratios}
+\author{Snail (\href{https://github.com/snaildev99}{snaildev99})}
+\date{31 December 2026\\[2pt]\small\url{https://github.com/snaildev99/least-squares-schedules}}
+\begin{document}\maketitle
+\begin{abstract}
+Assign indivisible jobs to identical machines so that the sum of squared loads is least. How much later than the best possible
+schedule can this one finish? We prove that the worst ratio is exactly $10/9$ for four machines, $9/8$ for five and $17/15$ for six, for every
+minimiser and arbitrary nonnegative real job sizes. Examples of Mamageishvili and Penna attain these values. The best earlier upper bounds we know of
+are $29/25$ for four machines and $29/24$ for five and six. The proof reduces every instance to an $m\times m$ table and then to a finite case tree of linear
+inequalities, found by computer and checked in exact arithmetic. The four-machine theorem is also formally proved in Lean~4. This work was carried out
+with an AI system and has not been peer reviewed.
+\end{abstract}
+
+\section{Result}
+Let $R_m$ be the supremum, over all finite lists of nonnegative job sizes with positive optimal makespan $C^*$, of the largest
+makespan of a schedule on $m$ identical machines minimising the sum of squared loads, divided by $C^*$.
+
+\begin{theorem}\label{main} $R_4=10/9$, $R_5=9/8$ and $R_6=17/15$, and each supremum is attained.\end{theorem}
+
+Mamageishvili and Penna~\cite{MP} proved $(7m-8)/(6m-6)\le R_m\le 4/3$ and asked~\cite{MO} whether $\sup_m R_m=7/6$. The theorem says that their lower bound is
+exact for $m=4,5,6$. Zixuan He~\cite{He} proved the value $13/12$ for three machines and six jobs. Houlberg~\cite{H} proved $R_3=13/12$, $R_4\le 29/25$, $R_5\le99/80$ and $R_6\le129/100$. The same paper obtains the values $10/9$ and
+$9/8$ for $m=4,5$ when some makespan-optimal schedule has least load at least $\tfrac79C^*$ and $\tfrac{19}{24}C^*$ respectively. An anonymous,
+unrefereed preprint~\cite{A} gives $R_m\le 29/24$ for all $m$. What is new here is the upper bound without a condition on the least load. We found no
+earlier claim of it in a search up to 31 December 2026.
+
+\paragraph{The bounds are attained~\cite{MP}.} Take these jobs, of total $S$. Both schedules have squared sum $Q$.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}clcll@{}}\toprule
+$m$ & jobs & $S,\;Q$ & best makespan & later finish\\\midrule
+4 & $7,5,5,4,4,3,3,3$ & $34,\;292$ & $(7)(5,4)^2(3,3,3)$: \ $9$ & $(7,3)(5,3)^2(4,4)$: \ $10$\\
+5 & $19,14,14,12,12,10,10,8,8,8$ & $115,\;2665$ & $(19)(14,10)^2(12,12)(8,8,8)$: \ $24$ & $(19,8)(14,8)^2(12,10)^2$: \ $27$\\
+6 & $12,9,9,8,8,7,7,6,6,5,5,5$ & $87,\;1269$ & $(12)(9,6)^2(8,7)^2(5,5,5)$: \ $15$ & $(12,5)(9,5)^2(8,6)^2(7,7)$: \ $17$\\\bottomrule
+\end{tabular}\end{center}
+Let $t$ be the load of the machine with the largest job, of size $a$. The squared sum is at least $h(t)=t^2+(S-t)^2/(m-1)$. Either $t=a$, or $t\ge a+b$ with $b$ the smallest
+job. In each row $h(a)=h(a+b)=Q$, and $h$ increases beyond $a+b$, so both schedules are minimisers. The first schedule has the best makespan. For $m=4,6$ the
+next smaller integer times $m$ is less than $S$. For $m=5$ a makespan of $23=S/5$ would need every load to be $23$, but the machine with job $19$ has load $19$ or at least $27$.
+
+\section{Reduction to a table}
+Scale so that $C^*=C$ and let $T$ be the claimed bound times $C$. Let $x$ minimise the sum of squared loads. Among the schedules of makespan at most $C$ let $y$ have the least
+sum of squares. Let $W_{ij}$ be the total size of the jobs on machine $i$ in $y$ and on machine $j$ in $x$. The row sums $R_i$ are the loads
+of $y$ and the column sums $L_j$ are the loads of $x$. Number the machines so that $R_0$ is a least load of $y$ and $X=L_0$ is the largest load of $x$.
+We must show $X\le T$.
+
+\begin{lemma}\label{facts}
+\begin{enumerate}
+\item[(a)] Let $p\ne q$. Let $d$ be the size of a union of cells in column $p$ minus that of a union of cells in column $q$. Then $d\le0$ or
+$d\ge L_p-L_q$.
+\item[(b)] The same holds for rows $p\neq q$: $d\le0$ or $d\ge R_p-R_q$.
+\item[(c)] $\sum_j L_j^2\le\sum_i R_i^2$. Hence for all real $t_j$ and all bounds $l_i\le R_i\le h_i$,
+\[\sum_j(2t_jL_j-t_j^2)\le\sum_i\bigl((l_i+h_i)R_i-l_ih_i\bigr).\]
+\end{enumerate}\end{lemma}
+\begin{proof} Each cell is a set of whole jobs, so cells can be moved between machines. Exchanging the two unions in (a) changes the sum of squares by
+$-2d(L_p-L_q-d)$, which cannot be negative. If (b) failed, the exchange in $y$ would lower the sum of squares, and both new loads would be less than
+$R_p\le C$. That contradicts the choice of $y$. For (c), $x$ is a minimiser, $L^2\ge2tL-t^2$, and $(R-l)(h-R)\ge0$.\end{proof}
+
+The number of jobs no longer matters: only the $m^2$ numbers $W_{ij}\ge0$ do. The conditions are closed, so ties and empty machines need no separate treatment.
+
+\section{Four machines}\label{four}
+Take $C=9$, $T=10$, and sort all the machines: $R_0\le R_1\le R_2\le R_3=9$ and $L_0\ge L_1\ge L_2\ge L_3$.
+
+\paragraph{The case $R_0\ge7$} is due to Houlberg. Every $R_i$ lies in $[7,9]$. Use (c) with $t=(10,8,8,8)$, the bounds $7,9$ for the first three rows
+and $9,9$ for the last. With $S=\sum L_j=\sum R_i$ this gives $20L_0+16(S-L_0)-292\le16(S-9)-3\cdot63+81$, which is $4L_0\le40$.
+
+\paragraph{The case $R_0\le7$} is covered by a case tree. Each split uses one of the alternatives in (a) or (b), or compares some $R_i$ with a rational number.
+At each of its $7424$ leaves, a nonnegative combination of the linear facts valid there, including (c) with the current bounds, gives either
+$L_0\le10$ or a contradiction. Exactly $294$ leaves are tight at $L_0=10$.
+
+A branch-and-bound program found the tree with floating-point arithmetic. It is not part of the proof. Exact programs read the tree and
+verify that every split is exhaustive, that each leaf uses only facts valid on its own branch, that the
+multipliers are nonnegative and that the final constant has the right sign.
+
+\section{Five and six machines}\label{more}
+The facts of Section~2 alone did not close the five-machine case in our trials. Further facts do. Assume $X>T$, for a contradiction, and suppose $R_n\le r_n$ is known for $n<m$, with $r_1=r_2=1$ and $r_nC\le T$.
+
+\begin{lemma}\label{new} Let $J$ be a set of $n<m$ columns containing column $0$.
+\begin{enumerate}
+\item[(d)] For any $m-n+1$ rows $I$, $\;r_n\sum_{i\in I,\,j\in J}W_{ij}\ge X$.
+\item[(e)] If the cells of the columns $J$ are grouped into $n$ groups in any way, some group has size at least $X/r_n$. If all cells are grouped into $m$ groups, some
+group has size at least $C$.
+\item[(f)] If $W_{ij}>0$ then $W_{ij}\ge L_j-L_q$ and $W_{ij}\ge R_i-R_q$ for every $q$.
+\item[(g)] $W_{i0}\le L_j$ for all $i$ and all $j\ge1$.
+\item[(h)] Let $c_0=c_X+c_a+mc_S$ with $c_0,c_X>0$, and suppose $c_X\bigl(k+\sqrt{(m-1)k(m-k)}\bigr)\le m(c_0-kc_S)$ for $k=1,\dots,m-1$. Then
+$c_XX+c_aR_0+c_S\sum_iR_i\le c_0C$.
+\end{enumerate}\end{lemma}
+\begin{proof} The schedule $x$ restricted to $J$ minimises the sum of squares for the jobs in $J$ on $n$ machines, since otherwise $x$ could be improved. Its makespan is $X$, so every schedule
+of these jobs on $n$ machines has makespan at least $X/r_n$. This is the first part of (e), and the second is the definition of $C$. For (d), group the jobs of $J$ by the rows of $y$ and merge the rows
+$I$ into one group. The other groups have size at most $C\le T/r_n<X/r_n$, so the merged one has size at least $X/r_n$. For (f), move the single cell and use (a) and (b) with $d=W_{ij}>0$. For (g), $X-W_{i0}\ge X-R_i>0$, so
+moving the rest of column $0$ to column $j$ gives $X-W_{i0}\ge X-L_j$ by (a).
+
+For (h), let $\mu$ be the mean load. By (c) and Cauchy--Schwarz on the other $m-1$ loads, $X\le f(R)=\mu+\sqrt{(m-1)/m}\,|R-\mu|$. The function $f$ is convex and commutes
+with adding constants and with positive scaling. Let $a=\min R_i=R_0$ and $U=\max R_i\le C$. If $a=U$ then $X\le U$ and the claim holds. If $a<U$, then
+$c_Xf(R)+c_S\sum R_i$ is convex on the box where one coordinate is $a$, one is $U$ and the rest lie in $[a,U]$. It is largest at a vertex, with $k$ coordinates $U$
+and $m-k$ coordinates $a$. After shifting and scaling to $a=0$, $U=1$, the claim there is the assumed inequality.\end{proof}
+
+Fact (d) generalises Houlberg's deletion lemma, and (h) contains the inequality $5X+3R_0\le8C$ for $m=5$ from the same paper.
+
+\paragraph{Numbering.} Machines other than row $0$ and column $0$ can be renamed freely. Sort rows $1,2,\dots$ by column $0$, descending, then columns $1,2,\dots$ by row $1$, descending. For $k=1,2,\dots$ sort the rows
+$i>k$ that vanish in columns $0,\dots,k-1$ by column $k$, and then the columns $j>k$ that vanish in rows $1,\dots,k$ by row $k+1$. In each step the lines being sorted are the last ones, because earlier steps put zeros last. They are tied
+in every earlier comparison, and no line used as a key moves again. So all these orders hold together at the end. They are linear facts on any branch where the needed cells are known to be zero.
+
+\paragraph{Case trees.} A split uses (a), (b), (e), $W_{ij}=0$ or $W_{ij}>0$, or a bound on a row sum. A leaf is closed as in Section~\ref{four}. The trees are used in the order $m=3,4,5,6$, each supplying $r_m$ for the next.
+\begin{center}\small\begin{tabular}{@{}cccrl@{}}\toprule
+$m$ & $T/C$ & uses & leaves & certificate\\\midrule
+3 & $13/12$ & & 11 & 1 kB\\
+4 & $10/9$ & $r_3$ & 350 & 53 kB\\
+5 & $9/8$ & $r_3,r_4$ & 52\,539 & 12 MB\\
+6 & $17/15$ & $r_3,r_4,r_5$ & 39\,471\,150 & 1.7 GB, compressed\\\bottomrule
+\end{tabular}\end{center}
+The entry for $m=4$ is a second proof, independent of the tree in Section~\ref{four}. The six-machine tree is cut into seven regions according to which of six cells vanish. The floating-point search had wrongly accepted $287$ of its
+leaves; these were given exact multipliers or split further. This proves Theorem~\ref{main}.\qed
+
+\section{Formal proof for four machines}
+The case $m=4$ of Theorem~\ref{main} is also proved in Lean~4 with Mathlib (version 4.37.1). The formal statement covers any finite set of jobs with nonnegative real sizes, every minimiser and
+every comparison schedule, and includes attainment. Lean's kernel checks the reduction and all $7425$ leaves of the two cases in Section~\ref{four}. Only the standard axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} are used, and \texttt{native\_decide} is not. For $f(x)=\sum_i\bigl(\sum_{j:\,x(j)=i}p_j\bigr)^2$ the main statement reads: if $p\ge0$, $f(x)\le f(z)$ for all $z$, and all loads
+of $y$ are at most $C$, then all loads of $x$ are at most $\tfrac{10}9C$. The cases $m=5,6$ are not formalised.
+
+\section{Checks and limits}
+Two exact programs verify each file. For each part of the paper one of them was written from the statement and the file format alone, without sight of the other. For $m=6$ that program checked all
+leaves, and so did the original pair of programs. Altered certificates are rejected.
+
+A separate program, written from the statement alone, searched for counterexamples. It covered every integer job list with $C^*\le24$ for $m=4,5$ and $C^*\le18$ for $m=6$. No ratio exceeds the bound, and
+in these ranges the examples above are the only lists, up to scaling, that attain it.
+
+The proofs for $m=5,6$ rest on Lemma~\ref{new}, the numbering argument and the checking programs. These are the parts to referee first.
+
+\paragraph{Use of AI.} The method, programs and text were produced by Claude (Anthropic) at the author's direction. Other AI agents acted as referees and wrote the independent checkers. No human
+expert has checked the argument or the formal statement.
+
+\begin{thebibliography}{9}\small
+\bibitem{MP} A. Mamageishvili and P. Penna. \emph{Tighter bounds on the inefficiency ratio of stable equilibria in load balancing games}. Operations Research Letters, 2016. \href{https://arxiv.org/abs/1512.03484}{arXiv:1512.03484}.
+\bibitem{MO} \emph{$L_2$ minimizing makespan vs.\ $L_\infty$ minimizing makespan}. \href{https://mathoverflow.net/questions/249345}{MathOverflow 249345}.
+\bibitem{He} Z. He. \emph{The sharp makespan loss of squared-load balancing for six jobs}. Preprint, 10 December 2026. \href{https://doi.org/10.5281/zenodo.25030239}{doi:10.5281/zenodo.25030239}.
+\bibitem{H} A. Houlberg. \emph{The makespan of minimum squared-load schedules on identical machines}. Ainders, 12 December 2026. \href{https://github.com/joangorting/ainders-quadratic-load-makespan}{GitHub}.
+\bibitem{A} Anonymous. \emph{A 29/24 makespan bound for quadratic load minimizers}. \href{https://www.alphaxiv.org/abs/2612.makespan-quadratic-load-minimizers}{alphaXiv 2612}, December 2026.
+\end{thebibliography}
+\end{document}

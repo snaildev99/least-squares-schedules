@@ -1,0 +1,50 @@
+certs/m3.txt splits 10 final cases 11 exactly tight 3 {'ok': 11}
+VERIFIED: 3 machines, ratio <= 13/12, assuming nothing
+certs/m4.txt splits 348 final cases 350 exactly tight 96 {'ok': 350}
+VERIFIED: 4 machines, ratio <= 10/9, assuming R_3<=13/12
+certs/m5.txt splits 51889 final cases 52539 exactly tight 3997 {'ok': 52539}
+VERIFIED: 5 machines, ratio <= 9/8, assuming R_3<=13/12, R_4<=10/9
+certs/m6/A.xz H 6 65536 983040 1114112 1 {'30': '1'}
+certs/m6/B.xz H 6 65536 983040 1114112 1 {'30': '0', '0': '1'}
+certs/m6/C.xz H 6 65536 983040 1114112 1 {'30': '0', '0': '0', '24': '1'}
+certs/m6/D.xz H 6 65536 983040 1114112 1 {'30': '0', '0': '0', '24': '0', '18': '1'}
+certs/m6/E0.xz H 6 65536 983040 1114112 1 {'30': '0', '0': '0', '24': '0', '18': '0', '11': '0', '31': '0'}
+certs/m6/E1.xz H 6 65536 983040 1114112 1 {'30': '0', '0': '0', '24': '0', '18': '0', '11': '0', '31': '1'}
+certs/m6/E2.xz H 6 65536 983040 1114112 1 {'30': '0', '0': '0', '24': '0', '18': '0', '11': '1'}
+REGIONS COVER EVERYTHING
+tree complete: splits 2070218 final cases 2070223
+proved in integers 1861995, left for check_rest.py 208228, errors none, 17s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:1
+{'ok': 208226, 'ok (patched)': 2}
+REST VERIFIED
+tree complete: splits 11027205 final cases 11700459
+proved in integers 11212268, left for check_rest.py 488191, errors none, 75s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:0 0:1
+{'ok': 487992, 'ok (split further)': 95, 'ok (patched)': 104}
+REST VERIFIED
+tree complete: splits 1314351 final cases 1314448
+proved in integers 1264534, left for check_rest.py 49914, errors none, 11s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:0 0:0 24:1
+{'ok': 49912, 'ok (patched)': 2}
+REST VERIFIED
+tree complete: splits 7769246 final cases 8110000
+proved in integers 7987399, left for check_rest.py 122601, errors none, 74s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:0 0:0 24:0 18:1
+{'ok': 122554, 'ok (patched)': 45, 'ok (split further)': 2}
+REST VERIFIED
+tree complete: splits 10608590 final cases 11460712
+proved in integers 11304111, left for check_rest.py 156601, errors none, 93s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:0 0:0 24:0 18:0 11:0 31:0
+{'ok': 156565, 'ok (patched)': 33, 'ok (split further)': 3}
+REST VERIFIED
+tree complete: splits 3237712 final cases 3486104
+proved in integers 3438329, left for check_rest.py 47775, errors none, 26s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:0 0:0 24:0 18:0 11:0 31:1
+{'ok': 47774, 'ok (patched)': 1}
+REST VERIFIED
+tree complete: splits 1327095 final cases 1328825
+proved in integers 1328548, left for check_rest.py 277, errors none, 13s
+VERIFIED EXCEPT THE CASES IN THE REST FILE: 6 machines, ratio <= 17/15, assuming R_3<=13/12, R_4<=10/9, R_5<=9/8, ONLY FOR THE REGION 30:0 0:0 24:0 18:0 11:1
+{'ok': 277}
+REST VERIFIED
+ALL SIX-MACHINE REGIONS VERIFIED

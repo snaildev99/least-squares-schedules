@@ -1,0 +1,12 @@
+m3  final cases        11  integer or modular check        11  rational LP   0  exactly tight       3  VERIFIED
+m4  final cases       350  integer or modular check       350  rational LP   0  exactly tight      96  VERIFIED
+m5  final cases     52539  integer or modular check     52539  rational LP   0  exactly tight    3997  VERIFIED
+A   final cases   2070223  integer or modular check   2070223  rational LP   0  exactly tight  208227  VERIFIED
+B   final cases  11700833  integer or modular check  11700812  rational LP  21  exactly tight  488179  VERIFIED
+C   final cases   1314448  integer or modular check   1314448  rational LP   0  exactly tight   49914  VERIFIED
+D   final cases   8110002  integer or modular check   8109992  rational LP  10  exactly tight  122552  VERIFIED
+E0  final cases  11460715  integer or modular check  11460695  rational LP  20  exactly tight  156562  VERIFIED
+E1  final cases   3486104  integer or modular check   3486101  rational LP   3  exactly tight   47774  VERIFIED
+E2  final cases   1328825  integer or modular check   1328825  rational LP   0  exactly tight     277  VERIFIED
+regions cover everything
+final cases in all files 39524050 - ALL VERIFIED
