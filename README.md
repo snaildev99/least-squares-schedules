@@ -1,7 +1,7 @@
-# Least-squares schedules: exact makespan ratios for 4, 5 and 6 machines
+# Least-squares schedules: how much later can they finish?
 
 Split jobs between identical machines so that the sum of squared loads is as small as possible. That "fairest" split can still finish later than
-the best schedule. This repository proves exactly how much later, for any number of jobs of any nonnegative real sizes:
+the best schedule. For 4, 5 and 6 machines this repository proves exactly how much later, for any number of jobs of any nonnegative real sizes:
 
 | Machines | Worst ratio | Best earlier upper bound we know of | Jobs that reach it |
 |---:|---:|---:|---|
@@ -12,7 +12,14 @@ the best schedule. This repository proves exactly how much later, for any number
 For example, (7) (5,4) (5,4) (3,3,3) finishes at 9 and (7,3) (5,3) (5,3) (4,4) finishes at 10, and both have the least possible sum of squares, 292.
 Read the [paper](paper/paper.pdf) for the argument and credits.
 
-> Status: computer-assisted and **not peer reviewed**. Four machines is also formally proved in Lean 4; five and six are not. The method, code and
+For any number of machines the worst ratio is conjectured to be **7/6**. That is **still open**. [any-number-of-machines/PROOF.md](any-number-of-machines/PROOF.md) proves part of it, for every number of machines:
+
+- The ratio is at most 7/6 if every job is at least 3/10 of the best makespan. So a counterexample would need a smaller job.
+- It is at most 29/24 if no job has a size in a certain range below 1/3 of the best makespan. For example, it is at most 1.2064 if no job is between 1/100 and 3/10.
+- The same 7/6 bound has a short proof, also checked in Lean 4, when a smallest job is on the busiest machine and is between 3/10 and 1/3 of the best makespan.
+- Two natural shortcuts to a full proof are false. There are exact counterexamples with 20 to 42 machines.
+
+> Status: computer-assisted and **not peer reviewed**. Four machines and one of the results for any number of machines are also formally proved in Lean 4; the rest is not. The method, code and
 > text were produced by Claude (Anthropic) under the direction of [Snail](https://github.com/snaildev99), and refereed only by other AI agents. No
 > human expert has checked it yet. Corrections are welcome as issues.
 
@@ -71,6 +78,7 @@ They should end with `ALL SIX-MACHINE REGIONS VERIFIED` and `ALL VERIFIED`.
 | `lean/` | Four machines: a complete Lean 4 proof, including the example. See `lean/README.md` |
 | `five-six/` | Three to six machines: verifiers, certificates and search. Start with `RESULT.md` |
 | `five-six/independent/` | A verifier written from the file format alone, and separate proofs of every rule used |
+| `any-number-of-machines/` | Partial results for every number of machines: proofs, an exact checker for the counterexamples, and a Lean 4 proof of one case |
 
 The search programs are not trusted and not needed for the proofs.
 
@@ -80,8 +88,8 @@ Akaki Mamageishvili and Paolo Penna posed the problem and found the examples, wh
 ([arXiv 1512.03484](https://arxiv.org/abs/1512.03484), [MathOverflow 249345](https://mathoverflow.net/questions/249345)). Zixuan He proved the exact value 13/12 for three
 machines and six jobs ([preprint](https://doi.org/10.5281/zenodo.25030239)). Anders Houlberg proved 13/12 for three machines and any number of jobs, 29/25 for four, and the values 10/9 and 9/8 when some best schedule has least load at least 7/9 or 19/24 of its makespan
 ([repository](https://github.com/joangorting/ainders-quadratic-load-makespan)). An anonymous, unrefereed
-[preprint](https://www.alphaxiv.org/abs/2612.makespan-quadratic-load-minimizers) gives 29/24 for any number of machines. The unrestricted upper bounds for four, five and six machines are new
-here, as far as we know. We last searched for earlier claims on 31 December 2026.
+[preprint](https://www.alphaxiv.org/abs/2612.makespan-quadratic-load-minimizers) gives 29/24 for any number of machines. The unrestricted upper bounds for four, five and six machines, and the
+results for any number of machines, are new here, as far as we know. We last searched for earlier claims on 31 December 2026.
 
 ## Licence
 
