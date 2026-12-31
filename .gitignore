@@ -3,3 +3,5 @@ __pycache__/
 *.exe
 # 1.7 GB of six-machine certificates: attached to the release, not kept in git
 five-six/certs/m6/*.xz
+
+any-number-of-machines/peaks/check_peaks

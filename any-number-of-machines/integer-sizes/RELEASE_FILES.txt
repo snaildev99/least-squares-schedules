@@ -1,0 +1,18 @@
+Nine large certificates for Theorem I in PEAKS.md (integer job sizes), all with C between 23 and 26.
+They are attached to a release of this repository and are not in the folder "certificates".
+To check the complete theorem, put them into the folder "certificates" and run
+
+    python -I check.py
+
+SHA-256                                                           bytes     file
+111d80c8ee8806d8b2862115f7598a3a846e187dfbc1ffc0d4fbb65f7d20fba9   5666376  c_23_27.txt.gz
+b9021c9df52aede78795546170b49fe970f46abfe94a225f03756a5f5133737b   2957612  c_23_28.txt.gz
+6e86ee5fb34327cad8a1edbf0cb823c8b4324c7f5b6b1dc614f285568248f8b9   2653554  c_24_29.txt.gz
+65558437252d189a16ff02310065473d8e204130754d7ec7f644f54b4e6b35be   1498169  c_24_30.txt.gz
+c4cf4779a4d83d0e5db9d5b52917c64c12b425e3182e7a0b773d4b3349d94a52  15028353  c_25_30.txt.gz
+f4333a18bfbdfec67964c86aa53144ed8c0a086bd765e59d0f0cbf78012c6ffe   2589947  c_25_31.txt.gz
+b53cb50b7939bf216a856e14deb9cef795e19680acbe54aa283deda6d9c62e0c   1108199  c_25_32.txt.gz
+e529f9cd25e12fbf2ce004da679d124808ed3c528603fd909ef586e319bfc2ae  19560260  c_26_31.txt.gz
+326178529a6de65eba3a9920602a7aa76c8c2b0cef1206b7f411368255756957  18554447  c_26_32.txt.gz
+
+Total: 69616917 bytes.
