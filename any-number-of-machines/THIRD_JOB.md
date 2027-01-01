@@ -4,7 +4,7 @@
 
 **The 7/6 question is still open.** This note proves $7/6$ for some busiest machines with exactly two jobs, for every number of machines. It does not prove $7/6$ for all instances, and it gives no new bound for all instances.
 
-This is a sequel to [PROOF.md](PROOF.md), which we call *the first note*. The question, its history and the definitions are explained there. We also use the chain of [SMALL_JOBS.md](SMALL_JOBS.md), two results of [TWO_JOBS.md](TWO_JOBS.md) and one lemma of [BIG_JOBS.md](BIG_JOBS.md). They are stated again in sections 2, 3 and 4.1. The companion note [TWO_JOBS_MORE.md](TWO_JOBS_MORE.md) also treats a busiest machine with two jobs, with a condition on a best schedule.
+This is a sequel to [PROOF.md](PROOF.md), which we call *the first note*. The question, its history and the definitions are explained there. We also use the chain of [SMALL_JOBS.md](SMALL_JOBS.md), two results of [TWO_JOBS.md](TWO_JOBS.md) and one lemma of [BIG_JOBS.md](BIG_JOBS.md). They are stated again in sections 2, 3 and 4.1. The companion note [TWO_JOBS_MORE.md](TWO_JOBS_MORE.md) also treats a busiest machine with two jobs, with a condition on a best schedule. The later note [NEAR_THIRD.md](NEAR_THIRD.md) extends Theorem Z1 from a smaller job of size exactly $C/3$ to all sizes between $3C/10$ and $C/3$, with a computer-assisted proof.
 
 ## 1. Results
 
