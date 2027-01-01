@@ -18,7 +18,8 @@ For any number of machines the worst ratio is conjectured to be **7/6**. That is
 - It is at most 29/24 if no job has a size in a certain range below 1/3 of the best makespan. For example, it is at most 1.2064 if no job is between 1/100 and 3/10.
 - The same 7/6 bound has a short proof, also checked in Lean 4, when a smallest job is on the busiest machine and is between 3/10 and 1/3 of the best makespan.
 - The number of jobs on the busiest machine matters. The ratio is at most 7/6 with six or more jobs there, 85/72 with five, 6/5 with four and 577/480 (about 1.202) with three. This is computer-assisted; see [PEAKS.md](any-number-of-machines/PEAKS.md) and [THREE_JOBS.md](any-number-of-machines/THREE_JOBS.md), which also excludes most shapes of a smallest counterexample with three jobs there. Two jobs is the hard case.
-- With two jobs there, the ratio is at most 7/6 if the smaller one is at most 1/3 of the best makespan, some machine has load at most 11/12 of it, and some best schedule has no machine with three jobs at least as large as the smaller one; see [TWO_JOBS.md](any-number-of-machines/TWO_JOBS.md).
+- With two jobs there, the ratio is at most 7/6 if the smaller one is exactly 1/3 of the best makespan and some machine has load at most 11/12 of it, with no condition on the other jobs; see [THIRD_JOB.md](any-number-of-machines/THIRD_JOB.md).
+- With two jobs there, it is also at most 7/6 if the smaller one is at most 1/3 of the best makespan, some machine has load at most 23/24 of it, and some best schedule has no machine with three jobs at least as large as the smaller one; see [TWO_JOBS_MORE.md](any-number-of-machines/TWO_JOBS_MORE.md) (computer-assisted) and [TWO_JOBS.md](any-number-of-machines/TWO_JOBS.md) (by hand, with 11/12).
 - If every job on the busiest machine is larger than 1/3 of the best makespan, there are bounds near 1.21 for some ranges; see [BIG_JOBS.md](any-number-of-machines/BIG_JOBS.md).
 - It is at most 7/6 if all sizes are whole numbers and the best makespan is at most 26 (also in PEAKS.md).
 - It is at most 7/6 if the smallest job on the busiest machine is between 3/10 and 1/3 of the best makespan and no job is strictly between 1/30 of it and that job. The known examples with ratio tending to 7/6 are of this kind; see [SHARP_SMALL_JOBS.md](any-number-of-machines/SHARP_SMALL_JOBS.md).
@@ -85,7 +86,7 @@ They should end with `ALL SIX-MACHINE REGIONS VERIFIED` and `ALL VERIFIED`.
 | `lean/` | Four machines: a complete Lean 4 proof, including the example. See `lean/README.md` |
 | `five-six/` | Three to six machines: verifiers, certificates and search. Start with `RESULT.md` |
 | `five-six/independent/` | A verifier written from the file format alone, and separate proofs of every rule used |
-| `any-number-of-machines/` | Partial results for every number of machines: eight notes with proofs, exact checkers with their certificates, and a Lean 4 proof of one case |
+| `any-number-of-machines/` | Partial results for every number of machines: ten notes with proofs, exact checkers with their certificates, and a Lean 4 proof of one case |
 
 The search programs are not trusted and not needed for the proofs.
 
