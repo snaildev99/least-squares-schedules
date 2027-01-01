@@ -592,7 +592,7 @@ It remains to show (28) in the two cases.
 ## 6. What is missing
 
 * **Jobs of medium size on overloaded machines.** This is the main gap. Suppose the smallest job $p$ on a busiest machine is between $3C/10$ and $C/3$, this machine does not have exactly three jobs, and $X > 7C/6$. Then by Theorem 6 some exposed machine has a job strictly between $C/30$ and $p$. By Theorem 7 some exposed machine with a job smaller than $p$ has load above $C$. We cannot exclude this.
-* **Three jobs on the busiest machine.** Theorem 7 does not cover this case. (Theorem 6 does, and Theorem P of [PEAKS.md](PEAKS.md) gives $49/40$ for it in general.) The set $H$ then has exactly two jobs, and it can be a row of the chain. The proof does not treat this.
+* **Three jobs on the busiest machine.** Theorem 7 does not cover this case. (Theorem 6 does, and Theorem T1 of [THREE_JOBS.md](THREE_JOBS.md) gives $577/480$ for it in general.) The set $H$ then has exactly two jobs, and it can be a row of the chain. The proof does not treat this.
 * **Other values of** $p$. Theorem 6 says nothing for $p < 3C/10$ or $p > C/3$. For $p < 3C/10$ and $\varepsilon = 0$ the bound of Theorem 7 is above $7C/6$.
 * **The conjecture.** Nothing here gives a bound below $29/24$ for all instances. The 7/6 question is open.
 

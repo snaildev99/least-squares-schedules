@@ -32,7 +32,7 @@ An anonymous, computer-assisted preprint that is not peer reviewed ([alphaxiv.or
 Comparison with the other notes in this folder:
 
 * *At least four jobs on the busiest machine.* Theorem P in [PEAKS.md](PEAKS.md) gives $X \le 6C/5$, which is better, and it has no condition on $p$. For this case we give a short proof by hand of the weaker bound $1.205$, so that Theorem Y does not depend on Theorem P.
-* *Three jobs.* Theorem P in [PEAKS.md](PEAKS.md) gives $X \le 49C/40 = 1.225\ C$ without a condition on $p$. Theorem Y is better, but only for $3C/10 \le p \le C/3$.
+* *Three jobs.* Theorem T1 in [THREE_JOBS.md](THREE_JOBS.md) gives $X \le 577C/480 = 1.20208\dots C$ without a condition on $p$. This is better too. So for three or more jobs Theorem Y only adds a separate proof of a slightly weaker bound. **The new part is the case of two jobs.**
 * *No medium jobs.* Theorem 1 of the first note gives $7/6$ for $3C/10 \le p \le C/3$ if $p$ is a smallest job of the whole instance. Theorem 6 in [SHARP_SMALL_JOBS.md](SHARP_SMALL_JOBS.md) gives $7/6$ for the same $p$ if no job is strictly between $C/30$ and $p$. Theorem 4 in [SMALL_JOBS.md](SMALL_JOBS.md) gives bounds near $6/5$ with a smaller gap below $p$.
 * *Two jobs.* Theorem H in [TWO_JOBS.md](TWO_JOBS.md) gives $7/6$ for $p \le C/3$, but it needs a machine of load at most $11C/12$ and a condition on a best schedule.
 * *Jobs above a third.* [BIG_JOBS.md](BIG_JOBS.md) treats $p > C/3$.
@@ -42,7 +42,7 @@ Comparison with the other notes in this folder:
 * We do not claim that $1.205$ is sharp. We know no example in this class with a ratio above $7/6$.
 * For a machine with two jobs and $p \le 2C/7$ this note gives no bound below $29/24$, except in the trivial range: every job on a busiest machine is larger than $X - C$, so $p \le 5C/24$ gives $X < 29C/24$.
 * For a machine with three jobs and $p < 3C/10$ this note gives nothing, except in the same trivial range.
-* Together with the other notes, this does not give a bound below $29/24$ for all instances. For example, nothing below $29/24$ is proved in these notes for two jobs on the busiest machine with $5C/24 < p \le 2C/7$ and no other condition.
+* Together with the other notes, this does not give a bound below $29/24$ for all instances. What is left is this: if $X \ge 29C/24$, then every busiest machine has exactly two jobs, and its smaller job $p$ satisfies $5C/24 < p \le 2C/7$, or $5C/12 \le p \le 775C/1536$, or $p > 3325C/6144$. (This uses Theorem Y, Theorem T1, Theorem P, Theorems B2 and B3 of BIG_JOBS.md, and $p > X - C$.)
 
 ## 2. Notation and facts used
 
