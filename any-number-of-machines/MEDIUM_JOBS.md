@@ -42,7 +42,7 @@ Comparison with the other notes in this folder:
 * We do not claim that $1.205$ is sharp. We know no example in this class with a ratio above $7/6$.
 * For a machine with two jobs and $p \le 2C/7$ this note gives no bound below $29/24$, except in the trivial range: every job on a busiest machine is larger than $X - C$, so $p \le 5C/24$ gives $X < 29C/24$.
 * For a machine with three jobs and $p < 3C/10$ this note gives nothing, except in the same trivial range.
-* Together with the other notes, this does not give a bound below $29/24$ for all instances. What is left is this: if $X \ge 29C/24$, then every busiest machine has exactly two jobs, and its smaller job $p$ satisfies $5C/24 < p \le 2C/7$, or $5C/12 \le p \le 775C/1536$, or $p > 3325C/6144$. (This uses Theorem Y, Theorem T1, Theorem P, Theorems B2 and B3 of BIG_JOBS.md, and $p > X - C$.)
+* Together with the other notes, this does not give a bound below $29/24$ for all instances. The later note [BELOW_29_24.md](BELOW_29_24.md) proves such a bound for every busiest machine with three or more jobs or with a job of size at most $C/3$, and says exactly what is left.
 
 ## 2. Notation and facts used
 

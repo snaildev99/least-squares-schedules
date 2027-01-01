@@ -25,6 +25,7 @@ For any number of machines the worst ratio is conjectured to be **7/6**. That is
 - It is at most 7/6 if the smallest job on the busiest machine is between 3/10 and 1/3 of the best makespan and no job is strictly between 1/30 of it and that job. The known examples with ratio tending to 7/6 are of this kind; see [SHARP_SMALL_JOBS.md](any-number-of-machines/SHARP_SMALL_JOBS.md).
 - It is below 1.205, with no condition on the other jobs, if the busiest machine has two jobs and the smaller one is between 2/7 and 1/3 of the best makespan. This is computer-assisted; see [MEDIUM_JOBS.md](any-number-of-machines/MEDIUM_JOBS.md).
 - It is below 6/5 if every job is at least 1/3 or at most 2/25 of the best makespan; see [SMALL_JOBS.md](any-number-of-machines/SMALL_JOBS.md).
+- It is at most 2899/2400, just below 29/24, unless the busiest machine has exactly two jobs that are both larger than 1/3 of the best makespan. This is computer-assisted and does not use the 29/24 preprint; see [BELOW_29_24.md](any-number-of-machines/BELOW_29_24.md).
 - Two natural shortcuts to a full proof are false. There are exact counterexamples with 20 to 42 machines.
 
 > Status: computer-assisted and **not peer reviewed**. Four machines and one of the results for any number of machines are also formally proved in Lean 4; the rest is not. The method, code and
@@ -86,7 +87,7 @@ They should end with `ALL SIX-MACHINE REGIONS VERIFIED` and `ALL VERIFIED`.
 | `lean/` | Four machines: a complete Lean 4 proof, including the example. See `lean/README.md` |
 | `five-six/` | Three to six machines: verifiers, certificates and search. Start with `RESULT.md` |
 | `five-six/independent/` | A verifier written from the file format alone, and separate proofs of every rule used |
-| `any-number-of-machines/` | Partial results for every number of machines: eleven notes with proofs, exact checkers with their certificates, and a Lean 4 proof of one case |
+| `any-number-of-machines/` | Partial results for every number of machines: twelve notes with proofs, exact checkers with their certificates, and a Lean 4 proof of one case |
 
 The search programs are not trusted and not needed for the proofs.
 
