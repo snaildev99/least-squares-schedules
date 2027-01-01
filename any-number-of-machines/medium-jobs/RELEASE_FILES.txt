@@ -1,0 +1,18 @@
+The nine certificate files for Theorem Y in MEDIUM_JOBS.md.
+Attached to release v1.3, https://github.com/snaildev99/least-squares-schedules/releases/tag/v1.3
+They are not in the repository itself. Put them next to medium-jobs/check_medium_jobs.py and run there
+
+    python -I check_medium_jobs.py
+
+SHA-256                                                               bytes  file
+ff00e240e64053e68fc38792d0256992e8f6b155c20411c821e7d155b51733ab   20575760  mj_chain_1.txt.xz
+9f1f37b292156f12bb6238017338405ee82c07298084fe386b45fabd9d23502d   15656548  mj_chain_2.txt.xz
+3ce851dccd0d41ff4fffbaab2a7c61212d77a0546c5100a33652b059f3b02915   15880192  mj_chain_3.txt.xz
+6da0ef56df8accb0cca2e09572595065b1b22d7e971d4c1cd70ca0aec3ae3179   21137996  mj_chain_4.txt.xz
+d490099cae356ae12fd44a78bd4621c1e0d98de0172b1a29fc9ac289749ecdcd   30766068  mj_chain_5.txt.xz
+df3d5cd4ecb80ce21aea36bc2cf1361a6d45e913214a067727245f6d4780d861   28305980  mj_chain_6.txt.xz
+05188393d12baa85e79c396608a397f84457ac32034171b95e6a66bd49f77ced   28782360  mj_chain_7.txt.xz
+2f18fac111efe37a2102087a81a918d7cf0ae7dc88b7fcc02bba704a9477c4ef   11729916  mj_three_tenths.txt.xz
+87e4d044f8382fb35367b38bb308f1cca6f1c6933f3301bbc018040328a11fdb   18147880  mj_two_sevenths.txt.xz
+
+Total: 190982700 bytes.

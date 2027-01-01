@@ -87,6 +87,8 @@ Case (b) assumes $X > 7C/6$. So with (b) alone we get only that $X$ is at most $
 
 **With Theorem H of [TWO_JOBS.md](TWO_JOBS.md).** Theorem H gives $7/6$ if $P$ has exactly two jobs, $p \le \tfrac{1}{3} C$, some load in $x$ is at most $\tfrac{11}{12} C$, and some best schedule has no machine with three jobs of size at least $p$. It has no condition on the jobs smaller than $p$.
 
+**With Theorem Y of [MEDIUM_JOBS.md](MEDIUM_JOBS.md).** Theorem Y is computer-assisted. It gives the weaker bound $X < 1.205\ C$ for all $p$ with $\tfrac{3}{10} C \le p \le \tfrac{1}{3} C$, without any condition on the other jobs or on the loads.
+
 **With the bound 29/24.** An anonymous, computer-assisted preprint that is not peer reviewed ([alphaxiv.org/abs/2612.makespan-quadratic-load-minimizers](https://www.alphaxiv.org/abs/2612.makespan-quadratic-load-minimizers)) gives $X \le \tfrac{29}{24} C$ for all instances and all $m$. We do not use it. The number $7/6 = 1.1666\dots$ is smaller than $29/24 = 1.2083\dots$. But Theorem 6 holds only under its conditions, while the bound $29/24$ is stated for all instances. The number $7/6 + \varepsilon$ is below $29/24$ only if $\varepsilon < 1/24$.
 
 ### What is not proved
