@@ -21,6 +21,7 @@ For any number of machines the worst ratio is conjectured to be **7/6**. That is
 - With two jobs there, the ratio is at most 7/6 if the smaller one is at most 1/3 of the best makespan, some machine has load at most 11/12 of it, and some best schedule has no machine with three jobs at least as large as the smaller one; see [TWO_JOBS.md](any-number-of-machines/TWO_JOBS.md).
 - If every job on the busiest machine is larger than 1/3 of the best makespan, there are bounds near 1.21 for some ranges; see [BIG_JOBS.md](any-number-of-machines/BIG_JOBS.md).
 - It is at most 7/6 if all sizes are whole numbers and the best makespan is at most 26 (also in PEAKS.md).
+- It is at most 7/6 if the smallest job on the busiest machine is between 3/10 and 1/3 of the best makespan and no job is strictly between 1/30 of it and that job. The known examples with ratio tending to 7/6 are of this kind; see [SHARP_SMALL_JOBS.md](any-number-of-machines/SHARP_SMALL_JOBS.md).
 - It is below 6/5 if every job is at least 1/3 or at most 2/25 of the best makespan; see [SMALL_JOBS.md](any-number-of-machines/SMALL_JOBS.md).
 - Two natural shortcuts to a full proof are false. There are exact counterexamples with 20 to 42 machines.
 
@@ -83,7 +84,7 @@ They should end with `ALL SIX-MACHINE REGIONS VERIFIED` and `ALL VERIFIED`.
 | `lean/` | Four machines: a complete Lean 4 proof, including the example. See `lean/README.md` |
 | `five-six/` | Three to six machines: verifiers, certificates and search. Start with `RESULT.md` |
 | `five-six/independent/` | A verifier written from the file format alone, and separate proofs of every rule used |
-| `any-number-of-machines/` | Partial results for every number of machines: five notes with proofs, exact checkers with their certificates, and a Lean 4 proof of one case |
+| `any-number-of-machines/` | Partial results for every number of machines: six notes with proofs, exact checkers with their certificates, and a Lean 4 proof of one case |
 
 The search programs are not trusted and not needed for the proofs.
 
@@ -95,7 +96,7 @@ machines and six jobs ([preprint](https://doi.org/10.5281/zenodo.25030239)). And
 ([repository](https://github.com/joangorting/ainders-quadratic-load-makespan)). An anonymous, unrefereed
 [preprint](https://www.alphaxiv.org/abs/2612.makespan-quadratic-load-minimizers) gives 29/24 for any number of machines. Independently, nikcron has Lean 4 code
 ([pull request](https://github.com/lefttosolve2/open-math-agents/pull/423597)) showing that a smallest counterexample to 7/6 cannot have 4, 5 or 6 jobs on its busiest machine. The unrestricted upper bounds for four, five and six machines, and the
-results for any number of machines, are new here, as far as we know. We last searched for earlier claims on 31 December 2026.
+results for any number of machines, are new here, as far as we know. We last searched for earlier claims on 1 January 2027.
 
 ## Licence
 
