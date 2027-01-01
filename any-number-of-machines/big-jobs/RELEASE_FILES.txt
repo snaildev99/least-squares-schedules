@@ -1,0 +1,15 @@
+The five certificates for Theorems B2, B3 and B4 in BIG_JOBS.md.
+They are attached to release v1.2 of this repository
+(https://github.com/snaildev99/least-squares-schedules/releases/tag/v1.2) and are not in this folder.
+Put them next to check_big_jobs.py and run
+
+    python -I check_big_jobs.py
+
+SHA-256                                                           bytes     file
+5f6fb321cda2502a8c74c5499f3989b613fd373ebbde49469e628164571a59a6   6705128  c1_0.txt.xz
+980d62d5f26294e1cadde703a3e04f40e17f52da0f5ae34a7908bb75d5acdade   6013816  c1_1.txt.xz
+dd815ea7a8190eac7bfeccaf9633a00bb70b35f30b764ae72a528594390ba87d    815740  c4_409088.txt.xz
+c962d2185d7849c2c8898dbc853aba548433220d8828454fda90c555a5687115  14073736  c4_496000.txt.xz
+245350c11c1975a92ddbf2b12b9238d45cb86ffb054c18afe3ae27e07830f288  11258608  c4_512000.txt.xz
+
+Total: 38867028 bytes.
